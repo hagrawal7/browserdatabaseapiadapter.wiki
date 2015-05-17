@@ -50,7 +50,7 @@ alterSchema() method lets alter the database schema. It accepts 2 parameters - f
 
 insert() method takes 3 paramters. First is the insert object, second is success callback and third is error callback.
 
-Insert object: 2 important properties of select object are "table_name" and "data".
+**Insert object:** 2 important properties of insert object are "table_name" and "data".
 
 * "table_name" should be the valid name of table where insert has to happen. Table name specified should be present in the database.
 * "data" should be the data which needs to be inserted. While preparing data object care should be taken on whether those columns exists in the table or not and not violating unique constraint.
@@ -61,7 +61,7 @@ Insert object: 2 important properties of select object are "table_name" and "dat
 
 select() method takes 3 paramters. First is the select object, second is success callback and third is error callback.
 
-Insert object: 3 important properties of insert object are "table_name" and "select_column_array" and "where_column_object".
+**Select object:** 3 important properties of select object are "table_name" and "select_column_array" and "where_column_object".
 
 * "table_name" should be the valid name of table where select has to happen. Table name specified should be present in the database.
 * "select_column_array" is an array of column names whose data is required. If this property is not specified then data from all column is returned. This is like select column names in SQL SELECT statement.
@@ -77,7 +77,7 @@ Insert object: 3 important properties of insert object are "table_name" and "sel
 
 remove() method takes 3 paramters. First is the delete object, second is success callback and third is error callback.
 
-Delete object: 2 important properties of delete object are "table_name" and "where_column_object".
+**Delete object:** 2 important properties of delete object are "table_name" and "where_column_object".
 
 * "table_name" should be the valid name of table where delete has to happen. Table name specified should be present in the database.
 * "where_column_object.where_column_name_array" is the array of columns from whom data is required to be deleted. This is like where clause in SQL DELETE statement.
@@ -91,7 +91,7 @@ Delete object: 2 important properties of delete object are "table_name" and "whe
 
 update() method takes 3 paramters. First is the update object, second is success callback and third is error callback.
 
-Update object: 3 important properties of update object are "table_name", "where_column_object" and "updateData".
+**Update object:** 3 important properties of update object are "table_name", "where_column_object" and "updateData".
 
 * "table_name" should be the valid name of table where update has to happen. Table name specified should be present in the database.
 * "where_column_object.where_column_name_array" is the array of columns from whom data is required to be updated. This is like where clause in SQL UPDATE statement.
