@@ -12,15 +12,15 @@ If no database size is specified then 25 MB is the default size.
 
 `var createTablesObj = [];`
 
-Option 1. Table with primary key and no indexed tables: Creates a table named CUSTOMERS with columns as ssn, name, age and email, with "ssn" as primary key column. This means that only "ssn" column can be used for searching.
+**Option 1:** Table with primary key and no indexed tables: Creates a table named CUSTOMERS with columns as ssn, name, age and email, with "ssn" as primary key column. This means that only "ssn" column can be used for searching.
 
 `createTablesObj.push({table_name: "CUSTOMERS", columnData: {column_array: ["ssn", "name", "age", "email"], primaryKeyCol: "ssn"}});`
 
-Option 2. Table with primary key and few indexed tables: Creates a table named CUSTOMERS with columns as ssn, name, age and email, with "ssn" as primary key column and indexed column as "name". This means that "ssn" and "name" columns can be used for searching. Since "name" column has non-unique indexed so duplicate values can be inserted in this column.
+**Option 2:** Table with primary key and few indexed tables: Creates a table named CUSTOMERS with columns as ssn, name, age and email, with "ssn" as primary key column and indexed column as "name". This means that "ssn" and "name" columns can be used for searching. Since "name" column has non-unique indexed so duplicate values can be inserted in this column.
 
 `createTablesObj.push({table_name: "CUSTOMERS", columnData: {column_array: ["ssn", "name", "age", "email"], primaryKeyCol: "ssn", indexColArr:[{colName: "name", isUnique: false}]}});`
 
-Option 3. Table with no primary key but few indexed tables: This is the preferred way because in case of IndexedDB, it results in faster insertion. Creates a table named CUSTOMERS with columns as ssn, name, age and email, with no primary key column but indexed column as "ssn" and "name". This means that "ssn" and "name" columns can be used for searching. No duplicated allowed in "ssn" but "name" column can have duplicate values.
+**Option 3:** Table with no primary key but few indexed tables: This is the preferred way because in case of IndexedDB, it results in faster insertion. Creates a table named CUSTOMERS with columns as ssn, name, age and email, with no primary key column but indexed column as "ssn" and "name". This means that "ssn" and "name" columns can be used for searching. No duplicated allowed in "ssn" but "name" column can have duplicate values.
 
 `createTablesObj.push({table_name: "CUSTOMERS", columnData: {column_array: ["ssn", "name", "age", "email"], indexColArr:[{colName: "ssn", isUnique: true}, {colName: "name", isUnique: false}]}});`
 
@@ -60,6 +60,7 @@ Insert object: 2 important properties of select object are "table_name" and "dat
 # Select data:
 
 select() method takes 3 paramters. First is the select object, second is success callback and third is error callback.
+
 Insert object: 3 important properties of insert object are "table_name" and "select_column_array" and "where_column_object".
 
 * "table_name" should be the valid name of table where select has to happen. Table name specified should be present in the database.
@@ -75,6 +76,7 @@ Insert object: 3 important properties of insert object are "table_name" and "sel
 # Delete data:
 
 remove() method takes 3 paramters. First is the delete object, second is success callback and third is error callback.
+
 Delete object: 2 important properties of delete object are "table_name" and "where_column_object".
 
 * "table_name" should be the valid name of table where delete has to happen. Table name specified should be present in the database.
@@ -87,8 +89,9 @@ Delete object: 2 important properties of delete object are "table_name" and "whe
 
 # Update data:
 
-update() method takes 3 paramters. First is the delete object, second is success callback and third is error callback.
-Delete object: 3 important properties of delete object are "table_name", "where_column_object" and "updateData".
+update() method takes 3 paramters. First is the update object, second is success callback and third is error callback.
+
+Update object: 3 important properties of update object are "table_name", "where_column_object" and "updateData".
 
 * "table_name" should be the valid name of table where update has to happen. Table name specified should be present in the database.
 * "where_column_object.where_column_name_array" is the array of columns from whom data is required to be updated. This is like where clause in SQL UPDATE statement.
